@@ -1,13 +1,38 @@
 using FMOD.Studio;
 using FMODUnity;
+using Gamekit3D;
+using Mono.Cecil;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "EllenAudio", menuName = "Scriptable Objects/EllenAudio")]
-public class EllenAudio : ScriptableObject
+public class EllenAudio : MonoBehaviour
 {
-    [SerializeField] private EventReference meleeSound;
-    public void MeleeAudioPlay(int index)
+    [SerializeField] public CharacterAudio characterAudio;
+
+    private EventInstance meleeInstance;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
     {
-        RuntimeManager.PlayOneShot(meleeSound);
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    public void MeleeAudioPlay(int comboValue, GameObject meleeObj)
+    {
+        meleeInstance = RuntimeManager.CreateInstance(characterAudio.meleeEvent);
+        
+        RuntimeManager.AttachInstanceToGameObject(meleeInstance, meleeObj);
+        
+        meleeInstance.setParameterByName("ComboValue", comboValue);
+
+        meleeInstance.start();
+        
+        meleeInstance.release();
+        meleeInstance.clearHandle();
+
     }
 }

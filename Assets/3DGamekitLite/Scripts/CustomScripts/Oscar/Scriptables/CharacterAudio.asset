@@ -9,13 +9,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c875b0aef8a17034e94ada994b125839, type: 3}
-  m_Name: EllenAudio
-  m_EditorClassIdentifier: Assembly-CSharp::EllenAudio
-  meleeSound:
+  m_Script: {fileID: 11500000, guid: 7b7006b53a78ce44f95a36a2f5a8df24, type: 3}
+  m_Name: CharacterAudio
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAudio
+  meleeEvent:
     Guid:
       Data1: 749356981
       Data2: 1275023398
       Data3: -282915687
       Data4: 783198108
     Path: event:/Melee
+  landingEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 

@@ -95,6 +95,7 @@ namespace Gamekit3D
 
         // Tags
         readonly int m_HashBlockInput = Animator.StringToHash("BlockInput");
+
         public EllenAudio ellenAudio;
 
         protected bool IsMoveInput
@@ -133,6 +134,7 @@ namespace Gamekit3D
             m_Input = GetComponent<PlayerInput>();
             m_Animator = GetComponent<Animator>();
             m_CharCtrl = GetComponent<CharacterController>();
+            ellenAudio = GetComponent<EllenAudio>();
 
             meleeWeapon.SetOwner(gameObject);
 
@@ -525,7 +527,7 @@ namespace Gamekit3D
         public void MeleeAttackStart(int throwing = 0)
         {
             meleeWeapon.BeginAttack(throwing != 0);
-            ellenAudio.MeleeAudioPlay(throwing);
+            ellenAudio.MeleeAudioPlay(throwing, meleeWeapon.attackAudio);
             m_InAttack = true;
         }
 
