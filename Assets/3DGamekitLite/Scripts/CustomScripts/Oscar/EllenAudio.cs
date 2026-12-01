@@ -7,6 +7,7 @@ using UnityEngine;
 public class EllenAudio : MonoBehaviour
 {
     [SerializeField] public CharacterAudio characterAudio;
+    [SerializeField] public GameObject footObj;
 
     private EventInstance meleeInstance;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -34,5 +35,15 @@ public class EllenAudio : MonoBehaviour
         meleeInstance.release();
         meleeInstance.clearHandle();
 
+    }
+
+    public void FootStepAudioPlay(GameObject footObj, string surfaceTag)
+    {
+        EventInstance eventInstance = RuntimeManager.CreateInstance(characterAudio.footstepEvent);
+        RuntimeManager.AttachInstanceToGameObject(eventInstance, footObj);
+        eventInstance.setParameterByNameWithLabel("Surface", surfaceTag);
+        eventInstance.start();
+        eventInstance.release();
+        eventInstance.clearHandle();
     }
 }

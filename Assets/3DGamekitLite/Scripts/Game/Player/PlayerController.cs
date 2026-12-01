@@ -538,6 +538,19 @@ namespace Gamekit3D
             m_InAttack = false;
         }
 
+        void FootstepPlay()
+        {
+            RaycastHit hit;
+            if (Physics.Raycast(footstepSource.transform.position, Vector3.down, out hit))
+            {
+                ellenAudio.FootStepAudioPlay(footstepSource, hit.collider.tag);
+            }
+            else
+            {
+                Debug.Log("Sorry hittade ingenting ;(");
+            }
+        }
+
         // This is called by Checkpoints to make sure Ellen respawns correctly.
         public void SetCheckpoint(Checkpoint checkpoint)
         {

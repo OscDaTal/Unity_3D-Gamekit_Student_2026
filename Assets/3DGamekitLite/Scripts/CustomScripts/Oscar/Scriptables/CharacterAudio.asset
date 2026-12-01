@@ -26,3 +26,10 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  footstepEvent:
+    Guid:
+      Data1: 1126992592
+      Data2: 1285341048
+      Data3: 600744091
+      Data4: -651904937
+    Path: event:/Footstep
